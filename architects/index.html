@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-page="architects" data-endpoint="https://bennivbee.app.n8n.cloud/webhook/magic-ai-lp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0D10">
+<title>Magic AI · למשרדי אדריכלות</title>
+<meta name="description" content="Magic AI מוצאת מפעלים שמייצרים את הפריטים שבמפרט שלכם, ומשווה מחיר, תקן וזמן אספקה. המפרט נשאר שלכם. מתחילים מ-3-5 פריטים.">
+<link rel="icon" href="../img/magic-ai-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/magic-ai-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@300;400;500;700;800&display=swap">
+<style>
+:root{
+  --bg:#0B0D10; --surface:#14171C; --line:rgba(236,240,245,.09); --line-2:rgba(236,240,245,.16);
+  --ink:#F1F0EC; --ink-soft:#9AA1AB; --ink-faint:#6B727C;
+  --accent:#8FDCB8; --accent-ink:#06170F;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --font:"Geist","Noto Sans Hebrew",system-ui,sans-serif;
+  --gutter:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-size:17px;line-height:1.65;letter-spacing:.005em;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+/* header */
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:18px var(--gutter);transition:background .3s var(--ease),border-color .3s var(--ease);border-bottom:1px solid transparent}
+.bar.is-solid{background:rgba(11,13,16,.82);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-color:var(--line)}
+.mark{display:block;text-decoration:none;border-radius:4px}
+.mark img{display:block;height:22px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;border:0;
+  background:var(--ink);color:#0B0D10;font:600 15px/1 var(--font);text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:transform .14s var(--ease),background .18s var(--ease)}
+.btn--sm{height:38px;padding:0 16px;font-size:14px}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#fff}}
+.link{color:var(--ink-soft);text-decoration:none;font-size:15px;transition:color .15s var(--ease)}
+@media (hover:hover) and (pointer:fine){.link:hover{color:var(--ink)}}
+
+/* act 1+2: hero that becomes the product stage */
+.show{position:relative;height:440vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1700px}
+.pin::before{content:"";position:absolute;inset:-10% -10% auto;height:90%;pointer-events:none;
+  background:radial-gradient(60% 55% at 50% 30%,rgba(143,220,184,.07),transparent 70%),radial-gradient(40% 40% at 50% 70%,rgba(236,240,245,.04),transparent 70%)}
+.hero{position:absolute;inset:0 0 auto 0;padding:clamp(84px,17vh,190px) var(--gutter) 0;text-align:center;will-change:transform,opacity}
+h1{font-weight:800;font-size:min(clamp(2.5rem,6vw,5.2rem),11vh);line-height:1.04;letter-spacing:-.035em;text-wrap:balance;max-width:20ch;margin:0 auto}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--ink-soft);font-size:clamp(1.02rem,1.4vw,1.2rem);max-width:44ch;margin:22px auto 0;text-wrap:pretty;line-height:1.6}
+.cta-row{display:flex;gap:22px;align-items:center;justify-content:center;margin-top:30px}
+.in{opacity:0;transform:translateY(14px);animation:in .9s var(--ease) forwards}
+.in:nth-child(2){animation-delay:.08s}.in:nth-child(3){animation-delay:.16s}
+@keyframes in{to{opacity:1;transform:none}}
+
+.stage{position:absolute;left:50%;top:var(--top,72px);bottom:12px;width:var(--fw);transform:translateX(-50%);pointer-events:none;display:flex;flex-direction:column;justify-content:center;gap:16px;align-items:stretch}
+.tabs.is-live{pointer-events:auto}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;opacity:0;will-change:opacity}
+.tab{appearance:none;background:none;border:0;color:var(--ink-faint);font:500 15px/1.3 var(--font);text-align:right;cursor:pointer;padding:12px 2px 0;position:relative;transition:color .2s var(--ease)}
+.tab::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--line-2);border-radius:2px}
+.tab i{position:absolute;inset:0 0 auto 0;height:2px;background:var(--accent);border-radius:2px;transform-origin:right;transform:scaleX(var(--f,0))}
+.tab b{font-weight:600;color:inherit;margin-left:6px;font-family:Geist,var(--font)}
+.tab.is-on{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.tab:hover{color:var(--ink)}}
+
+.frame{position:relative;flex:none;width:100%;height:var(--fh,auto);aspect-ratio:1600/784;border-radius:14px;overflow:hidden;background:#EEF0F4;direction:ltr;
+  box-shadow:0 0 0 1px rgba(236,240,245,.12),0 1px 0 0 rgba(255,255,255,.25) inset,0 30px 60px -18px rgba(0,0,0,.65),0 70px 120px -40px rgba(0,0,0,.55);
+  transform-origin:50% 0;will-change:transform}
+.view{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease)}
+.view.is-on{opacity:1}
+.zoom{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .8s var(--ease)}
+.zoom img{width:100%;height:100%}
+.ring{position:absolute;border-radius:10px;border:2px solid var(--accent);box-shadow:0 0 0 200vmax rgba(9,11,14,.46);
+  opacity:0;transform:scale(1.04);transition:opacity .35s var(--ease) .15s,transform .5s var(--ease) .15s;pointer-events:none}
+.view.is-on.is-lit .ring{opacity:1;transform:none}
+.cap{display:grid;opacity:0;will-change:opacity}
+.cap p{grid-area:1/1;visibility:hidden;font-size:clamp(1rem,1.3vw,1.15rem);color:var(--ink);max-width:62ch;text-wrap:pretty;line-height:1.55}
+.cap p.is-on{visibility:visible;animation:in .5s var(--ease) both}
+.cap p span{color:var(--ink-soft)}
+.example{font-size:12px;line-height:1.4;color:var(--ink-faint);opacity:0;margin-top:-6px}
+
+/* act 3: what it is worth */
+section.calc{padding:clamp(96px,16vh,180px) var(--gutter) clamp(72px,12vh,140px);max-width:1080px;margin:0 auto}
+h2{font-weight:800;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.calc__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,88px);align-items:end;margin-top:44px}
+.calc__ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--ink-soft);font-size:15px}
+.calc__ctl label output{color:var(--ink);font-weight:600;font-size:17px;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:14px 0 6px;cursor:pointer;
+  --pct:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to left,var(--accent) 0 var(--pct),var(--line-2) var(--pct) 100%)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--line-2)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--accent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);margin-top:-11px;
+  box-shadow:0 0 0 6px rgba(143,220,184,.18),0 4px 10px rgba(0,0,0,.4);transition:transform .14s var(--ease)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(143,220,184,.18)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.08)}
+.ticks{display:flex;justify-content:space-between;color:var(--ink-faint);font-size:13px}
+.calc__out{border-right:1px solid var(--line-2);padding-right:clamp(24px,4vw,48px)}
+.calc__out small{display:block;color:var(--ink-soft);font-size:15px}
+.big{display:block;font-family:Geist,var(--font);font-weight:600;font-size:clamp(3rem,7vw,5.6rem);line-height:1;letter-spacing:-.04em;color:var(--accent);margin:10px 0 8px}
+.terms{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0}
+.terms li{padding:14px 0 0 28px;margin-left:28px;border-top:1px solid var(--line-2);color:var(--ink);font-size:16px;line-height:1.45}
+.terms li span{display:block;color:var(--ink-soft);font-size:14px;margin-top:2px}
+.client{margin-top:32px;color:var(--ink-soft);font-size:16px;max-width:70ch;text-wrap:pretty}
+.client b{color:var(--ink);font-weight:600}
+
+/* act 4: the form */
+section.join{padding:clamp(72px,12vh,140px) var(--gutter) 40px;max-width:1080px;margin:0 auto;border-top:1px solid var(--line)}
+.join__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,88px);align-items:start}
+.join p.sub{color:var(--ink-soft);margin-top:16px;max-width:36ch}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-soft)}
+.f input{height:50px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:400 16px var(--font);padding:0 14px;caret-color:var(--accent);
+  transition:border-color .15s var(--ease),background .15s var(--ease)}
+.f input::placeholder{color:var(--ink-faint)}
+.f input:focus{outline:none;border-color:var(--accent);background:#171B21}
+.f input.bad{border-color:#E8857A}
+.err{display:none;color:#F0A096;font-size:13px}
+.err.on{display:block}
+form .btn{grid-column:1/-1;height:54px;font-size:16px;margin-top:6px}
+.fine{grid-column:1/-1;color:var(--ink-faint);font-size:13px}
+.thanks{display:none;grid-column:1/-1;font-size:20px;font-weight:600;color:var(--accent)}
+form.sent > :not(.thanks){display:none}
+form.sent .thanks{display:block}
+footer{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-faint);font-size:13px;padding:64px 0 32px;margin-top:64px;border-top:1px solid var(--line)}
+
+@media (max-width:820px){
+  .calc__grid,.join__grid{grid-template-columns:1fr}
+  .calc__out{border-right:0;padding-right:0;border-top:1px solid var(--line-2);padding-top:24px}
+  .terms{grid-template-columns:1fr;gap:0}
+  .terms li{margin-left:0;padding:14px 0}
+}
+@media (max-width:700px){
+  h1{font-size:min(clamp(2.2rem,10.5vw,3rem),8vh)}
+  .frame{aspect-ratio:auto}
+  .tab{font-size:13px}
+  .tab b{display:block;margin:0 0 2px}
+  form{grid-template-columns:1fr}
+  .bar .btn--sm{height:34px;padding:0 14px;font-size:13px}
+  .mark img{height:18px}
+}
+@media (min-width:1800px){
+  body{font-size:19px}
+  h1{font-size:min(4.4vw,7rem,11vh)}
+  .lede{font-size:1.4rem;max-width:46ch}
+  .bar{padding:26px var(--gutter)}
+  .mark img{height:28px}
+  .btn{height:54px;padding:0 28px;font-size:17px}
+  .btn--sm{height:44px;padding:0 20px;font-size:16px}
+  .link{font-size:17px}
+  .tab{font-size:18px}
+  .cap p{font-size:1.35rem}
+  .example{font-size:14px}
+  section.calc,section.join{max-width:1400px}
+  h2{font-size:clamp(3.6rem,3.4vw,4.8rem)}
+  .big{font-size:clamp(5.6rem,5vw,7.4rem)}
+  .calc__ctl label,.terms li span,.calc__out small{font-size:17px}
+  .calc__ctl label output{font-size:20px}
+  .terms li,.client{font-size:19px}
+  .f{font-size:16px}
+  .f input{height:58px;font-size:18px}
+  form .btn{height:60px;font-size:18px}
+  footer{font-size:15px}
+}
+@media (max-width:360px){
+  .tab{font-size:12px}
+}
+@media (max-height:560px){
+  .bar{padding-top:10px;padding-bottom:10px}
+  .stage{gap:10px}
+  .tab{padding-top:8px;font-size:13px}
+  .tab b{display:inline;margin:0 0 0 6px}
+  .cap p{font-size:14px;line-height:1.45}
+  .lede{margin-top:14px;font-size:.98rem}
+  .cta-row{margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .in{animation:none;opacity:1;transform:none}
+  .zoom,.ring{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="mark" href="#top" aria-label="Magic AI, לראש הדף"><img src="../img/magic-ai-logo.svg" alt="Magic AI" width="136" height="22"></a>
+  <a class="btn btn--sm" href="#join">לבדיקת פריטים</a>
+</header>
+
+<main id="top">
+  <section class="show" id="show" aria-label="איך זה עובד">
+    <div class="pin" id="pin">
+      <div class="hero" id="hero">
+        <h1 class="in">אותו מפרט.<br> הלקוח משלם <em>פחות</em>.</h1>
+        <p class="lede in">הלקוחות שלכם קונים את מה שכתוב במפרט: ריצוף, כלים סניטריים, חלונות. Magic AI מוצאת מפעלים שמייצרים בדיוק את הפריטים האלה, ומשווה מחיר, תקן וזמן אספקה. המפרט נשאר שלכם, וכל פריט עובר אצלכם אישור.</p>
+        <div class="cta-row in"><a class="btn" href="#join">לבדיקת 3-5 פריטים</a><a class="link" href="#show" data-go="0">איך זה עובד</a></div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="tabs" id="tabs" role="tablist" aria-label="שלושה שלבים">
+          <button class="tab is-on" type="button" role="tab" data-go="0"><i></i><b>1</b>המפרט נכנס</button>
+          <button class="tab" type="button" role="tab" data-go="1"><i></i><b>2</b>מכרז בין מפעלים</button>
+          <button class="tab" type="button" role="tab" data-go="2"><i></i><b>3</b>הצעה זולה יותר</button>
+        </div>
+        <div class="frame" id="frame" role="img" aria-label="מסכים מתוך פלטפורמת Magic AI, על פרויקט לדוגמה">
+          <div class="view is-on" data-ring="67.4 22.6 30.8 14.2" data-focus="82 30"><div class="zoom"><img src="../img/s1-zayavka.jpg" width="1600" height="784" alt=""><span class="ring"></span></div></div>
+          <div class="view" data-ring="18.3 22.6 80 15.1" data-ring-m="18.3 22.6 40 15.1" data-focus="38 30"><div class="zoom"><img src="../img/s2-tender.jpg" width="1600" height="784" alt=""><span class="ring"></span></div></div>
+          <div class="view" data-ring="76.8 11.4 21.4 10.6" data-focus="84 18"><div class="zoom"><img src="../img/s3-predlozhenie.jpg" width="1600" height="784" alt=""><span class="ring"></span></div></div>
+        </div>
+        <div class="cap" id="cap" aria-live="polite">
+          <p class="is-on">שולחים לנו את המפרט כמו שהוא. <span>כל שורה מקבלת קוד מוצר, לצד המחיר שהלקוח משלם היום.</span></p>
+          <p>Magic AI פונה למאות מפעלים ומאחדת את ההזמנה עם חברות אחרות. <span>ככה מקבלים מחיר של כמות.</span></p>
+          <p>לכל פריט אתם רואים מחיר מלא, תקן וזמן אספקה. <span>שום פריט לא מוחלף בלי האישור שלכם.</span></p>
+        </div>
+        <p class="example" id="example">המסכים: דוגמה מתוך הפלטפורמה, על פרויקט לדוגמה.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" aria-labelledby="calc-h">
+    <h2 id="calc-h">המפרט נשאר שלכם.</h2>
+    <p class="client">Magic AI לא מחליפה חומרים ולא משנה את התכנון. היא מוצאת מפעל שמייצר את מה שכבר כתבתם, ומראה לכם כמה זה עולה.</p>
+    <ul class="terms">
+      <li>אתם מאשרים כל פריט<span>שום החלפה בלי האישור שלכם</span></li>
+      <li>בלי מערכת חדשה<span>שולחים פריטים, ואנחנו עושים את השאר</span></li>
+      <li>הלקוח נשאר שלכם<span>ומשלם ישירות למפעל, דרך הבנק שלו</span></li>
+    </ul>
+    <p class="client">מתחילים קטן: <b>3-5 פריטים ממפרט של פרויקט קיים.</b> מקבלים השוואה, ומחליטים אם להמשיך.</p>
+  </section>
+
+  <section class="join" id="join" aria-labelledby="join-h">
+    <div class="join__grid">
+      <div>
+        <h2 id="join-h">נבדוק יחד <span class="num" style="white-space:nowrap">3-5</span> פריטים?</h2>
+        <p class="sub">משאירים פרטים, ואיליה מ-Magic AI חוזר אליכם. עוברים יחד על 3-5 פריטים ממפרט של פרויקט קיים, בזום או במשרד בדיזנגוף 50, תל אביב.</p>
+        <p class="sub">רוצים גם להפנות לקוחות? יש תוכנית שותפים, והתנאים נקבעים יחד בשיחה.</p>
+      </div>
+      <form id="form" novalidate>
+        <label class="f">שם מלא<input name="name" autocomplete="name" required><span class="err" role="alert">נא למלא שם מלא</span></label>
+        <label class="f">שם המשרד<input name="firm" autocomplete="organization" required><span class="err" role="alert">נא למלא את שם המשרד</span></label>
+        <label class="f">נייד<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05X-XXXXXXX" required><span class="err" role="alert">נא למלא מספר נייד</span></label>
+        <label class="f">אימייל<input name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@office.co.il" required><span class="err" role="alert">נא למלא אימייל תקין</span></label>
+        <button class="btn" type="submit">לבדיקת פריטים</button>
+        <p class="fine">הפרטים מגיעים רק ל-Magic AI, כדי לחזור אליכם.</p>
+        <p class="thanks" tabindex="-1">תודה. איליה מ-Magic AI יחזור אליכם בימים הקרובים.</p>
+      </form>
+    </div>
+    <footer>
+      <span>Magic AI · רכש ישיר ממפעלים לשוק הבנייה · commagic.ai</span>
+      <span>המסכים בדף הם דוגמה מתוך הפלטפורמה.</span>
+    </footer>
+  </section>
+</main>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var show = document.getElementById('show'), pin = document.getElementById('pin'), hero = document.getElementById('hero');
+  var stage = document.getElementById('stage'), frame = document.getElementById('frame'), tabs = document.getElementById('tabs');
+  var cap = document.getElementById('cap'), example = document.getElementById('example'), bar = document.getElementById('bar');
+  var views = [].slice.call(frame.querySelectorAll('.view')), tabBtns = [].slice.call(tabs.querySelectorAll('.tab'));
+  var caps = [].slice.call(cap.querySelectorAll('p'));
+  var INTRO = 0.16, STEP = (1 - INTRO) / 3, A = 1600 / 784;
+  var step = 0, lit = false, startY = 0;
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+
+  // frame width: fits the screen under the tabs and caption
+  var zoomMode = false;
+  function sizeStage() {
+    var vw = innerWidth, vh = innerHeight;
+    zoomMode = vh > vw * 1.1 && vw <= 1100;              // portrait phone or tablet: a taller frame that zooms in
+    var mobile = zoomMode;
+    var top = bar.offsetHeight + 6, gap = parseFloat(getComputedStyle(stage).rowGap) || 16;
+    stage.style.setProperty('--top', top + 'px');
+    var phone = vw <= 700;
+    var fw = zoomMode ? (phone ? vw - 32 : Math.min(vw - 96, 900)) : Math.min(vw >= 1800 ? 1480 : 1080, vw * 0.86), fh = fw / A;
+    for (var k = 0; k < 3; k++) {
+      stage.style.setProperty('--fw', fw + 'px');
+      var avail = vh - top - 12 - 16 - tabs.offsetHeight - cap.offsetHeight - example.offsetHeight - gap * 3;
+      if (zoomMode) { fh = Math.max(Math.min(fw * (phone ? 1.05 : 0.72), avail), fw * 0.55); break; }
+      if (fw / A <= avail + 1) { fh = fw / A; break; }
+      fw = Math.max(avail * A, 260); fh = fw / A;
+    }
+    stage.style.setProperty('--fw', fw + 'px');
+    stage.style.setProperty('--fh', fh + 'px');
+    views.forEach(placeView);
+    // where the frame starts: just under the hero copy
+    var heroBottom = hero.getBoundingClientRect().bottom - pin.getBoundingClientRect().top;
+    var frameTop = frame.getBoundingClientRect().top - pin.getBoundingClientRect().top - (currentTy || 0);
+    startY = Math.max(0, heroBottom + (mobile ? 28 : 44) - frameTop);
+  }
+
+  // each view: the real screenshot, fitted (desktop) or zoomed to its focus point (phone)
+  function placeView(v) {
+    var fw = frame.clientWidth, fh = frame.clientHeight, mobile = zoomMode;
+    var z = mobile ? Math.max(fh * A / fw, 1) * (innerWidth <= 700 ? 1.3 : 1) : 1;
+    var W = fw * z, H = W / A;
+    var f = v.getAttribute('data-focus').split(' ').map(Number);
+    var tx = mobile ? clamp(fw / 2 - f[0] / 100 * W, fw - W, 0) : 0;
+    var ty = mobile ? clamp(fh / 2 - f[1] / 100 * H, Math.min(0, fh - H), 0) : 0;
+    var zm = v.querySelector('.zoom');
+    zm.style.width = W + 'px'; zm.style.height = H + 'px';
+    zm.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
+    var r = ((mobile && v.getAttribute('data-ring-m')) || v.getAttribute('data-ring')).split(' ');
+    var ring = v.querySelector('.ring');
+    ring.style.left = r[0] + '%'; ring.style.top = r[1] + '%'; ring.style.width = r[2] + '%'; ring.style.height = r[3] + '%';
+  }
+
+  function setStep(i) {
+    if (i === step) return;
+    step = i;
+    views.forEach(function (v, k) { v.classList.toggle('is-on', k === i); });
+    tabBtns.forEach(function (t, k) { t.classList.toggle('is-on', k === i); t.setAttribute('aria-selected', k === i); });
+    caps.forEach(function (c, k) { c.classList.toggle('is-on', k === i); });
+  }
+  function setLit(on) {
+    if (on === lit) return; lit = on;
+    views.forEach(function (v) { v.classList.toggle('is-lit', on); });
+  }
+
+  var currentTy = 0, ticking = false;
+  function frameUpdate() {
+    ticking = false;
+    var rect = show.getBoundingClientRect(), run = show.offsetHeight - innerHeight;
+    var p = clamp(-rect.top / run, 0, 1);
+    var t = ease(clamp(p / INTRO, 0, 1));               // intro: hero out, screen rises and flattens
+    hero.style.opacity = String(1 - clamp(p / (INTRO * 0.7), 0, 1));
+    hero.style.transform = 'translateY(' + (-70 * t) + 'px)';
+    hero.style.visibility = p > INTRO ? 'hidden' : 'visible';
+    currentTy = startY * (1 - t);
+    frame.style.transform = reduce
+      ? 'translateY(' + currentTy + 'px)'
+      : 'translateY(' + currentTy + 'px) rotateX(' + (24 * (1 - t)) + 'deg) scale(' + (0.9 + 0.1 * t) + ')';
+    var ui = clamp((p - INTRO * 0.6) / (INTRO * 0.4), 0, 1);
+    tabs.style.opacity = cap.style.opacity = example.style.opacity = String(ui);
+    tabs.classList.toggle('is-live', ui > 0.5);
+    var s = clamp(Math.floor((p - INTRO) / STEP), 0, 2);
+    setStep(p < INTRO ? 0 : s);
+    setLit(p >= INTRO * 0.98);
+    tabBtns.forEach(function (b, k) {
+      var f = clamp((p - INTRO - k * STEP) / STEP, 0, 1);
+      b.style.setProperty('--f', f);
+    });
+    bar.classList.toggle('is-solid', p >= 1 || rect.bottom < innerHeight);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frameUpdate); } }
+
+  // a tab or "how it works" jumps to that step
+  function go(i) {
+    var run = show.offsetHeight - innerHeight;
+    var y = show.getBoundingClientRect().top + scrollY + (INTRO + i * STEP + STEP * 0.12) * run;
+    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  document.querySelectorAll('[data-go]').forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); go(+el.getAttribute('data-go')); });
+  });
+
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', function () { currentTy = 0; frame.style.transform = 'none'; sizeStage(); frameUpdate(); });
+  frame.style.transform = 'none'; sizeStage(); frameUpdate();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { frame.style.transform = 'none'; currentTy = 0; sizeStage(); frameUpdate(); });
+
+
+  // the form: validate, then hand the fields to track.js
+  var form = document.getElementById('form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true, first = null;
+    form.querySelectorAll('input[required]').forEach(function (inp) {
+      var val = inp.value.trim();
+      var bad = !val || (inp.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) || (inp.type === 'tel' && val.replace(/\D/g, '').length < 9);
+      inp.classList.toggle('bad', bad); inp.setAttribute('aria-invalid', bad);
+      var err = inp.parentNode.querySelector('.err'); if (err) err.classList.toggle('on', bad);
+      if (bad && !first) first = inp;
+      if (bad) ok = false;
+    });
+    if (!ok) { first.focus(); return; }
+    if (window.lpSubmit) {
+      var get = function (n) { var el = form.elements[n]; return el && el.value ? String(el.value).trim().slice(0, 80) : ''; };
+      window.lpSubmit({ name: get('name'), role: '', company: get('firm'), phone: get('phone'), email: get('email'), types: '3-5 items' });
+    }
+    form.classList.add('sent');
+    form.querySelector('.thanks').focus();
+  });
+  form.addEventListener('input', function (e) {
+    if (e.target.classList.contains('bad') && e.target.value.trim()) {
+      e.target.classList.remove('bad'); e.target.removeAttribute('aria-invalid');
+      var err = e.target.parentNode.querySelector('.err'); if (err) err.classList.remove('on');
+    }
+  });
+})();
+</script>
+<script src="../js/track.js" defer></script>
+</body>
+</html>
