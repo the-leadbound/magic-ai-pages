@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0B0D10">
 <title>Magic AI · למשרדי אדריכלות</title>
 <meta name="description" content="Magic AI מוצאת מפעלים שמייצרים את הפריטים שבמפרט שלכם, ומשווה מחיר, תקן וזמן אספקה. המפרט נשאר שלכם. מתחילים מ-3-5 פריטים.">
-<link rel="icon" href="../img/magic-ai-icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../img/magic-ai-icon-180.png">
+<link rel="icon" href="../media/magic-favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../media/magic-favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@300;400;500;700;800&display=swap">
 <style>
@@ -183,12 +183,28 @@ footer{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:
   .in{animation:none;opacity:1;transform:none}
   .zoom,.ring{transition:none}
 }
+
+/* v4 21.12: Magic's own wordmark, the demo video */
+.wm{display:block;font:800 21px/1 "Geist",system-ui,sans-serif;letter-spacing:.03em;color:var(--ink);direction:ltr;white-space:nowrap}
+.wm b{font-weight:800;color:#EE7A33}
+.terms--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.terms--4 li{margin-left:28px}
+section.watch{padding:clamp(64px,10vh,120px) var(--gutter);max-width:1080px;margin:0 auto;border-top:1px solid var(--line)}
+.watch .sub{color:var(--ink-soft);margin-top:14px;max-width:52ch;text-wrap:pretty}
+.watch video{display:block;width:100%;max-width:880px;aspect-ratio:4/3;height:auto;margin-top:34px;border-radius:14px;background:#000;
+  box-shadow:0 0 0 1px rgba(236,240,245,.12),0 30px 60px -18px rgba(0,0,0,.65)}
+.watch .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.btn--line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+@media (hover:hover) and (pointer:fine){.btn--line:hover{background:rgba(236,240,245,.08)}}
+@media (max-width:820px){.terms--4{grid-template-columns:1fr}.terms--4 li{margin-left:0}}
+@media (max-width:700px){.wm{font-size:18px}}
+@media (min-width:1800px){.wm{font-size:27px}section.watch{max-width:1400px}.watch video{max-width:1100px}}
 </style>
 </head>
 <body>
 
 <header class="bar" id="bar">
-  <a class="mark" href="#top" aria-label="Magic AI, לראש הדף"><img src="../img/magic-ai-logo.svg" alt="Magic AI" width="136" height="22"></a>
+  <a class="mark" href="#top" aria-label="Magic AI, לראש הדף"><span class="wm">MAGIC <b>AI</b></span></a>
   <a class="btn btn--sm" href="#join">לבדיקת פריטים</a>
 </header>
 
@@ -231,6 +247,13 @@ footer{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:
       <li>הלקוח נשאר שלכם<span>ומשלם ישירות למפעל, דרך הבנק שלו</span></li>
     </ul>
     <p class="client">מתחילים קטן: <b>3-5 פריטים ממפרט של פרויקט קיים.</b> מקבלים השוואה, ומחליטים אם להמשיך.</p>
+  </section>
+
+  <section class="watch" id="watch" aria-labelledby="watch-h">
+    <h2 id="watch-h">הפלטפורמה בסרטון אחד.</h2>
+    <p class="sub">7 דקות מ-Magic AI: מהבקשה, דרך המכרז בין המפעלים, ועד האספקה לאתר.</p>
+    <video controls playsinline preload="none" poster="../media/demo-poster.jpg"><source src="../media/magic-ai-demo-he.mp4" type="video/mp4"></video>
+    <div class="row"><a class="btn" href="#join">להשארת פרטים</a></div>
   </section>
 
   <section class="join" id="join" aria-labelledby="join-h">
